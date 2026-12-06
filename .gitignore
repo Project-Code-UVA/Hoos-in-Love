@@ -1,0 +1,7 @@
+# Local environment values
+mobile/.env
+mobile/.env.local
+
+# Expo and dependency artifacts
+mobile/.expo/
+mobile/node_modules/

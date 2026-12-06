@@ -28,6 +28,7 @@ import gradImg from "../../../../assets/images/account_year_images/Grad_rotunda.
 import hooImg from "../../../../assets/images/account_year_images/Hoo_rotunda.png";
 
 import { useMockProfile } from "../mockProfileStore";
+import { useAuth } from "../../auth/AuthProvider";
 
 const NAVY = "#002562";
 const PAGE_BG = "#EAF1F8";
@@ -54,6 +55,16 @@ export default function ProfileScreen() {
   const profile = useMockProfile();
   const router = useRouter();
   const [menuVisible, setMenuVisible] = useState(false);
+  const { signOut } = useAuth();
+
+  const handleLogout = async () => {
+    setMenuVisible(false);
+    try {
+      await signOut();
+    } catch (error) {
+      Alert.alert("Unable to log out", error instanceof Error ? error.message : "Try again.");
+    }
+  };
 
   return (
     <View style={styles.screen}>
@@ -163,7 +174,7 @@ export default function ProfileScreen() {
           router.push("/profile/door");
         }}
         onReportIssue={() => Alert.alert("Report An Issue", "Reporting is coming later.")}
-        onLogout={() => Alert.alert("Logout", "Sign-in is still in development.")}
+        onLogout={() => void handleLogout()}
         onDeleteProfile={() => Alert.alert("Delete Account", "Accounts are still in development.")}
       />
     </View>
